@@ -1,9 +1,62 @@
 package dsy1102.compania_bebidas.controller;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TitledPane;
+
 public class BebidaController {
 
-    public void onRegistrar(){
+    @FXML
+    private TextField cantBebidas;
 
+    @FXML
+    private ComboBox<?> cboTipoBebida;
+    @FXML
+    private TextField txtCantML;
+    @FXML
+    private TextField txtCantSodio;
+    @FXML
+    private TextField txtCantCalorias;
+    @FXML
+    private TextField txtNombreBebida;
+    @FXML
+    private ComboBox<?> cboEstado;
+    @FXML
+    private TitledPane titledFantasia;
+    @FXML
+    private TextField txtSabor;
+    @FXML
+    private DatePicker dateVencimiento;
+    @FXML
+    private TitledPane titledAlcohol;
+    @FXML
+    private ComboBox<?> cboTipoAlcohol;
+    @FXML
+    private TextField txtPorcentajeAlcohol;
+    @FXML
+    private Button btnRegistrar;
+    @FXML
+    private Button btnEditar;
+    @FXML
+    private Button btnCancelar;
+    @FXML
+    private Button btnAsignar;
+    @FXML
+    private Label lblMensajeBebidas;
+    @FXML
+    private TableView<?> tblBebidas;
+
+    public void initialize(){
+
+    }
+
+    public void onRegistrar(){
+        lblMensajeBebidas.setText("hola");
     }
 
     public void onEditar(){
@@ -13,11 +66,4 @@ public class BebidaController {
     public void onAsignar(){
 
     }
-
-
-
-
-
-
-
 }

@@ -16,13 +16,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dsy1102.compania_bebidas.controller.BebidaController">
     <children>
         <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="647.0" prefWidth="1186.0">
             <children>
                 <VBox prefHeight="647.0" prefWidth="369.0">
                     <children>
-                        <Label text="Distribuidora La Calera">
+                        <Label text="Embotelladora La Calera">
                             <VBox.margin>
                                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                             </VBox.margin>
@@ -53,7 +53,7 @@
                                 <Label text="Cantidad de bebidas:" GridPane.rowIndex="2" />
                                 <Label text="ml " GridPane.rowIndex="3" />
                                 <Label text="Cantidad de sodio:" GridPane.rowIndex="4" />
-                                <TextField fx:id="txtCantBebidas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="cantBebidas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                 <TextField fx:id="txtCantML" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                                 <TextField fx:id="txtCantSodio" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                                 <TextField fx:id="txtCantCalorias" GridPane.columnIndex="1" GridPane.rowIndex="5" />
@@ -130,7 +130,7 @@
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
-                                <Button fx:id="btnRegistrar" mnemonicParsing="false" prefHeight="25.0" prefWidth="235.0" text="Registrar">
+                                <Button fx:id="btnRegistrar" mnemonicParsing="false" prefHeight="25.0" prefWidth="235.0" text="Registrar" onAction="#onRegistrar">
                                     <GridPane.margin>
                                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                     </GridPane.margin>
@@ -152,7 +152,7 @@
                                 </Button>
                             </children>
                         </GridPane>
-                        <Label fx:id="lblMensaje" text="Mensajes">
+                        <Label fx:id="lblMensajeBebidas" text="Mensajes" >
                             <VBox.margin>
                                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                             </VBox.margin>
@@ -161,7 +161,7 @@
                 </VBox>
                 <VBox prefHeight="647.0" prefWidth="819.0">
                     <children>
-                        <TableView prefHeight="440.0" prefWidth="798.0">
+                        <TableView fx:id="tblBebidas" prefHeight="440.0" prefWidth="798.0">
                             <columns>
                                 <TableColumn prefWidth="75.0" text="Tipo de bebida" />
                                 <TableColumn prefWidth="75.0" text="Nombre" />

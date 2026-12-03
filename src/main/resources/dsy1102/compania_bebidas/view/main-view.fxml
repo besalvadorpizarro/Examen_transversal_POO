@@ -2,19 +2,14 @@
 
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.layout.AnchorPane?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="633.0" prefWidth="1141.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-  <tabs>
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="679.0"
+         prefWidth="1193.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26"
+         xmlns:fx="http://javafx.com/fxml/1">
     <Tab text="Bebidas">
-        <content>
-            <fx:include source="bebidas-view.fxml" />
-        </content>
+        <fx:include source="bebidas-view.fxml"/>
     </Tab>
     <Tab text="Distribuidores">
-      <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-      </content>
+        <fx:include source="distribuidores-view.fxml"/>
     </Tab>
-  </tabs>
 </TabPane>

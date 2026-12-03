@@ -3,44 +3,57 @@ package dsy1102.compania_bebidas.model;
 public class BebidaFantasia extends Bebida implements Despachable{
 
     private String sabor;
-    private String fecha_venc;
+    private String fechaVenc;
     private static final double PRECIO_BASE_UNITARIO = 800.0;
-    private static final double DESCUENTO_SELLOS = -400.0;
+    private static final double DESCUENTO_SELLOS = 400.0;
+
+    public BebidaFantasia() {
+    }
+
+    public BebidaFantasia(int lote, String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias, String sabor, String fechaVenc) {
+        super(lote, nombreBebida, cantBebidas, mlUnidad, cantSodio, cantCalorias);
+        setSabor(sabor);
+        setFechaVenc(fechaVenc);
+    }
 
     public String getSabor() {
         return sabor;
     }
 
     public void setSabor(String sabor) {
-        this.sabor = sabor;
+        if(sabor == null || sabor.isBlank()){
+            throw new IllegalArgumentException("El sabor no puede estar en blanco");
+        }
     }
 
-    public String getFecha_venc() {
-        return fecha_venc;
+    public String getFechaVenc() {
+        return fechaVenc;
     }
 
-    public void setFecha_venc(String fecha_venc) {
-        if(fecha_venc.isBlank()){
+
+    // REVISAR
+    public void setFechaVenc(String fechaVenc) {
+        if(fechaVenc.isBlank()){
             throw new IllegalArgumentException("El sabor no puede estar en blanco.");
         }
         else{
-            this.fecha_venc = fecha_venc;
+            this.fechaVenc = fechaVenc;
         }
     }
 
     @Override
     public double calcularPrecio() {
-        if(isTiene_sellos()){
-            return PRECIO_BASE_UNITARIO* getCant_bebidas();
+        if(isTieneSellos()){
+            return PRECIO_BASE_UNITARIO* getCantBebidas();
         }
         else{
-            return (PRECIO_BASE_UNITARIO - DESCUENTO_SELLOS) * getCant_bebidas();
+            return (PRECIO_BASE_UNITARIO - DESCUENTO_SELLOS) * getCantBebidas();
         }
     }
 
     @Override
     public boolean puedeDespacharse() {
-        if(fecha_venc.equalsIgnoreCase("hay que agregar el paquete de fechas.")){
+        if(fechaVenc.equalsIgnoreCase("hay que agregar el paquete de fechas.")){
             return false;
         }
         else{

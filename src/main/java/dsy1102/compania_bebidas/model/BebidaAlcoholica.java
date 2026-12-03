@@ -5,6 +5,9 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
     private String tipo;
     private double porcentajeAlcohol;
 
+    //se agrega variable para revisar patente del distribuidor
+    private boolean patente;
+
     private static final double PRECIO_BASE_UNITARIO = 800.0;
     private static final double DESCUENTO_ALCOHOL = -200.0;
     private static final double IMPUESTO_ALCOHOL = 500.0;
@@ -52,11 +55,6 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
 
     @Override
     public boolean puedeDespacharse() {
-        if(tipo.equalsIgnoreCase("Error en la logica de despachable del documento.")){
-            return false;
-        }
-        else{
-            return true;
-        }
+      return patente;
     }
 }

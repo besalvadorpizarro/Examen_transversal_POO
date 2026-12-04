@@ -1,5 +1,6 @@
 package dsy1102.compania_bebidas.controller;
 
+import dsy1102.compania_bebidas.model.Bebida;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -9,13 +10,15 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TitledPane;
 
+import java.util.Objects;
+
 public class BebidaController {
 
     @FXML
     private TextField cantBebidas;
 
     @FXML
-    private ComboBox<?> cboTipoBebida;
+    private ComboBox<String> cboTipoBebida;
     @FXML
     private TextField txtCantML;
     @FXML
@@ -25,7 +28,7 @@ public class BebidaController {
     @FXML
     private TextField txtNombreBebida;
     @FXML
-    private ComboBox<?> cboEstado;
+    private ComboBox<String> cboEstado;
     @FXML
     private TitledPane titledFantasia;
     @FXML
@@ -35,7 +38,7 @@ public class BebidaController {
     @FXML
     private TitledPane titledAlcohol;
     @FXML
-    private ComboBox<?> cboTipoAlcohol;
+    private ComboBox<String> cboTipoAlcohol;
     @FXML
     private TextField txtPorcentajeAlcohol;
     @FXML
@@ -49,10 +52,16 @@ public class BebidaController {
     @FXML
     private Label lblMensajeBebidas;
     @FXML
-    private TableView<?> tblBebidas;
+    private TableView<Bebida> tblBebidas;
+
+
+
 
     public void initialize(){
-
+        cboTipoBebida.getItems().addAll("Alcohol", "Fantasía");
+        cboTipoAlcohol.getItems().addAll("Vino", "Cerveza", "Destilados");
+        cboEstado.getItems().addAll("");
+        cboEnableAlcohol();
     }
 
     public void onRegistrar(){
@@ -65,5 +74,12 @@ public class BebidaController {
 
     public void onAsignar(){
 
+    }
+
+
+
+    public void cboEnableAlcohol() {
+        titledAlcohol.setDisable(!"Alcohol".equals(cboTipoBebida.getSelectionModel().getSelectedItem()));
+        titledFantasia.setDisable(!"Fantasía".equals(cboTipoBebida.getSelectionModel().getSelectedItem()));
     }
 }

@@ -31,10 +31,9 @@ public class BebidaFantasia extends Bebida implements Despachable{
     }
 
 
-    // REVISAR
     public void setFechaVenc(String fechaVenc) {
-        if(fechaVenc.isBlank()){
-            throw new IllegalArgumentException("El sabor no puede estar en blanco.");
+        if(fechaVenc == null || fechaVenc.isBlank()){
+            throw new IllegalArgumentException("La fecha de vencimiento no puede estar en blanco");
         }
         else{
             this.fechaVenc = fechaVenc;

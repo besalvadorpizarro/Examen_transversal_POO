@@ -74,6 +74,17 @@ public class BebidaController {
     }
     public void onRegistrar(){
         lblMensajeBebidas.setText("hola");
+        Bebida bebida;
+        if(cboTipoBebida.getValue().equals("Alcohol")){
+            bebida = new BebidaAlcoholica(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
+                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),cboTipoAlcohol.getSelectionModel().getSelectedItem(),Double.parseDouble(txtPorcentajeAlcohol.getText()));
+        }
+        else {
+            bebida = new BebidaFantasia(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
+                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),txtSabor.getText(),dateVencimiento.getValue().toString());
+        }
+        bebidaDao.registrarBebida(bebida);
+        actualizarTabla();
     }
 
     public void onEditar(){
@@ -92,10 +103,11 @@ public class BebidaController {
         try {
             colTipo.setCellValueFactory(cell -> {
                 Bebida bebida = cell.getValue();
+                //Aqui estamos escribiendo los tipos en si, como el tipo base.
                 if (bebida instanceof BebidaAlcoholica bebidaAlcoholica){
-                    return new SimpleStringProperty(bebidaAlcoholica.getTipo());
+                    return new SimpleStringProperty("Alcoholica");
                 }
-                return new SimpleStringProperty("");
+                return new SimpleStringProperty("Fantasia");
             });
             tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
         } catch (Exception e) {

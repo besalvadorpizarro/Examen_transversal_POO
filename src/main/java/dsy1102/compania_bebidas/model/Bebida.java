@@ -23,7 +23,7 @@ public abstract class Bebida {
         return lote;
     }
 
-    private void setLote(int lote) {
+    public void setLote(int lote) {
         this.lote = lote;
     }
 

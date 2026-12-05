@@ -5,10 +5,8 @@ import dsy1102.compania_bebidas.model.Bebida;
 import dsy1102.compania_bebidas.model.BebidaAlcoholica;
 import dsy1102.compania_bebidas.model.BebidaFantasia;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.lang.reflect.Type;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,8 +26,8 @@ public class BebidaDaoSql implements BebidaDao{
                             rs.getString("nombre_bebida"),
                             rs.getInt("cant_bebidas"),
                             rs.getInt("ml_unidad"),
-                            rs.getInt("cant_sodio"),
-                            rs.getInt("cant_calorias"),
+                            rs.getDouble("cant_sodio"),
+                            rs.getDouble("cant_calorias"),
                             rs.getString("sabor"),
                             rs.getString("fecha_vencimiento")
                     );
@@ -46,6 +44,7 @@ public class BebidaDaoSql implements BebidaDao{
                     );
 
                 }
+                bebida.setLote(rs.getInt("lote"));
                 bebidas.add(bebida);
             }
         }catch (SQLException e){
@@ -56,17 +55,87 @@ public class BebidaDaoSql implements BebidaDao{
     }
 
     @Override
-    public void registrarBebida() {
+    public void registrarBebida(Bebida bebida) {
+        String sql_query = "INSERT INTO bebida(nombre_bebida,cant_bebidas,ml_unidad,cant_sodio,cant_calorias,tipo,porcentaje_alcohol,sabor,fecha_vencimiento) " +
+                "VALUES (?,?,?,?,?,?,?,?,?)";
+        try (Connection con = ConexionDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement(sql_query);
+            ps.setString(1,bebida.getNombreBebida());
+            ps.setInt(2,bebida.getCantBebidas());
+            ps.setInt(3,bebida.getMlUnidad());
+            ps.setDouble(4,bebida.getCantSodio());
+            ps.setDouble(5,bebida.getCantCalorias());
 
+            if(bebida instanceof BebidaFantasia bebidaFantasia){
+                ps.setNull(6,Types.VARCHAR);
+                ps.setNull(7, Types.DOUBLE);
+                ps.setString(8,bebidaFantasia.getSabor());
+                ps.setString(9,bebidaFantasia.getFechaVenc());
+            }
+            if (bebida instanceof  BebidaAlcoholica bebidaAlcoholica){
+                ps.setString(6,bebidaAlcoholica.getTipo());
+                ps.setDouble(7,bebidaAlcoholica.getPorcentajeAlcohol());
+                ps.setNull(8,Types.VARCHAR);
+                ps.setNull(9,Types.VARCHAR);
+            }
+
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaExcepcion("No se pudo registrar la bebida a la base de datos",e);
+        }
     }
 
     @Override
-    public void actualizarBebida() {
-
+    public void actualizarBebida(Bebida bebida) {
+        String sql_query = "UPDATE bebida SET nombre_bebida=?,cant_bebidas=?,ml_unidad=?,cant_sodio=?,cant_calorias=?,tipo=?,porcentaje_alcohol=?,sabor=?,fecha_vencimiento=? WHERE lote = ?";
+        try (Connection con = ConexionDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement(sql_query);
+            ps.setString(1,bebida.getNombreBebida());
+            ps.setInt(2,bebida.getCantBebidas());
+            ps.setInt(3,bebida.getMlUnidad());
+            ps.setDouble(4,bebida.getCantSodio());
+            ps.setDouble(5,bebida.getCantCalorias());
+            ps.setInt(10,bebida.getLote());
+            if(bebida instanceof BebidaFantasia bebidaFantasia){
+                ps.setNull(6,Types.VARCHAR);
+                ps.setNull(7, Types.DOUBLE);
+                ps.setString(8,bebidaFantasia.getSabor());
+                ps.setString(9,bebidaFantasia.getFechaVenc());
+            }
+            if (bebida instanceof  BebidaAlcoholica bebidaAlcoholica){
+                ps.setString(6,bebidaAlcoholica.getTipo());
+                ps.setDouble(7,bebidaAlcoholica.getPorcentajeAlcohol());
+                ps.setNull(8,Types.VARCHAR);
+                ps.setNull(9,Types.VARCHAR);
+            }
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaExcepcion("No se pudo actualizar la bebida a la base de datos",e);
+        }
     }
 
-    @Override
-    public void eliminarBebida() {
+    public void actualizarBebida(Bebida bebida,int distribuidora) {
+        String sql_query = "UPDATE bebida SET id_distribuidora=? WHERE lote = ?";
+        try (Connection con = ConexionDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement(sql_query);
+            ps.setInt(1,distribuidora);
+            ps.setInt(2,bebida.getLote());
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaExcepcion("No se pudo asignar distribuidora a la bebida en la base de datos",e);
+        }
+    }
 
+
+    @Override
+    public void eliminarBebida(int id) {
+        String sql_query = "DELETE FROM bebida WHERE lote = ?";
+        try (Connection con = ConexionDB.getConnection()){
+            PreparedStatement ps = con.prepareStatement(sql_query);
+            ps.setInt(1,id);
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaExcepcion("No se pudo eliminar la bebida de la base de datos",e);
+        }
     }
 }

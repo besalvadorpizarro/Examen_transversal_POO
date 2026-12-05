@@ -7,9 +7,11 @@ import java.util.List;
 public interface BebidaDao {
     List<Bebida> listarBebidas ();
 
-    void registrarBebida ();
+    void registrarBebida (Bebida bebida);
 
-    void actualizarBebida ();
+    void actualizarBebida (Bebida bebida);
 
-    void eliminarBebida ();
+    void actualizarBebida (Bebida bebida, int distribuidora);
+
+    void eliminarBebida (int id);
 }

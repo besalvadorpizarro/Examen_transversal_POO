@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 05, 2026 at 03:52 AM
+-- Generation Time: Dec 05, 2026 at 05:07 AM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.5.12
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `embotelladora_calera`
 --
+CREATE DATABASE IF NOT EXISTS `embotelladora_calera` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `embotelladora_calera`;
 
 -- --------------------------------------------------------
 
@@ -27,6 +29,7 @@ SET time_zone = "+00:00";
 -- Table structure for table `bebida`
 --
 
+DROP TABLE IF EXISTS `bebida`;
 CREATE TABLE `bebida` (
   `lote` int(7) NOT NULL,
   `nombre_bebida` varchar(60) NOT NULL,
@@ -46,7 +49,7 @@ CREATE TABLE `bebida` (
 --
 
 INSERT INTO `bebida` (`lote`, `nombre_bebida`, `cant_bebidas`, `ml_unidad`, `cant_sodio`, `cant_calorias`, `tipo`, `porcentaje_alcohol`, `sabor`, `fecha_vencimiento`, `id_distribuidora`) VALUES
-(1, 'Mtn Dew', 32, 350, 55.00, 170.00, NULL, NULL, 'Baja Blast', '02/10/27', NULL);
+(1, 'Mtn Dew', 22, 350, 55.00, 170.00, NULL, NULL, 'Baja Blast', '02/10/27', NULL);
 
 -- --------------------------------------------------------
 
@@ -54,6 +57,7 @@ INSERT INTO `bebida` (`lote`, `nombre_bebida`, `cant_bebidas`, `ml_unidad`, `can
 -- Table structure for table `distribuidora`
 --
 
+DROP TABLE IF EXISTS `distribuidora`;
 CREATE TABLE `distribuidora` (
   `run_distribuidora` int(8) NOT NULL,
   `dv_distribuidora` char(1) NOT NULL,

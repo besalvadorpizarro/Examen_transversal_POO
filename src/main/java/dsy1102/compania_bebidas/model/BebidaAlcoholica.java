@@ -15,8 +15,8 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
     public BebidaAlcoholica() {
     }
 
-    public BebidaAlcoholica(int lote, String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias, String tipo, double porcentajeAlcohol) {
-        super(lote, nombreBebida, cantBebidas, mlUnidad, cantSodio, cantCalorias);
+    public BebidaAlcoholica(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias, String tipo, double porcentajeAlcohol) {
+        super(nombreBebida, cantBebidas, mlUnidad, cantSodio, cantCalorias);
         setTipo(tipo);
         setPorcentajeAlcohol(porcentajeAlcohol);
     }

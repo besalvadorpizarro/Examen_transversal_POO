@@ -17,7 +17,6 @@ public class ConexionDB {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
-    /** Prueba rápida: ejecuta esta clase para comprobar que la conexión funciona. */
     public static void main(String[] args) {
         try (Connection con = ConexionDB.getConnection()) {
             System.out.println("Conexión exitosa.");

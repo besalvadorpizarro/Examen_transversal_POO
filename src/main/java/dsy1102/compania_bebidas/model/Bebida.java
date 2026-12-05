@@ -11,8 +11,7 @@ public abstract class Bebida {
     protected Bebida() {
     }
 
-    protected Bebida(int lote, String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias) {
-        setLote(lote);
+    protected Bebida(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias) {
         setNombreBebida(nombreBebida);
         setCantBebidas(cantBebidas);
         setMlUnidad(mlUnidad);

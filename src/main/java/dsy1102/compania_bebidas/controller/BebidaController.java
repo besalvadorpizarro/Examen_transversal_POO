@@ -2,10 +2,12 @@ package dsy1102.compania_bebidas.controller;
 
 import dsy1102.compania_bebidas.dao.BebidaDao;
 import dsy1102.compania_bebidas.dao.BebidaDaoSql;
+import dsy1102.compania_bebidas.dao.PersistenciaExcepcion;
 import dsy1102.compania_bebidas.model.Bebida;
 import dsy1102.compania_bebidas.model.BebidaAlcoholica;
 import dsy1102.compania_bebidas.model.BebidaFantasia;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -59,23 +61,13 @@ public class BebidaController {
 
 
     public void initialize(){
+        cboTipoBebida.getItems().addAll("Alcohol", "Fantasía");
+        cboTipoAlcohol.getItems().addAll("Vino", "Cerveza", "Destilados");
+        cboEstado.getItems().addAll("");
         cboEnableAlcohol();
         inicializarTablas();
     }
 
-    public void inicializarTablas(){
-        cboTipoBebida.getItems().addAll("Alcohol", "Fantasía");
-        cboTipoAlcohol.getItems().addAll("Vino", "Cerveza", "Destilados");
-        cboEstado.getItems().addAll("");
-        colTipo.setCellValueFactory(cell -> {
-            Bebida bebida = cell.getValue();
-            if (bebida instanceof BebidaAlcoholica bebidaAlcoholica){
-                return new SimpleStringProperty(bebidaAlcoholica.getTipo());
-            }
-            return new SimpleStringProperty("");
-        });
-        tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
-    }
 
     public void actualizarTabla(){
         tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
@@ -92,7 +84,33 @@ public class BebidaController {
 
     }
 
+    public void inicializarTablas() {
+        if (!hayDao()) {
+            tblBebidas.getItems().clear();
+            return;
+        }
+        try {
+            colTipo.setCellValueFactory(cell -> {
+                Bebida bebida = cell.getValue();
+                if (bebida instanceof BebidaAlcoholica bebidaAlcoholica){
+                    return new SimpleStringProperty(bebidaAlcoholica.getTipo());
+                }
+                return new SimpleStringProperty("");
+            });
+            tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
+        } catch (Exception e) {
+            System.out.println("error");
+        }
 
+    }
+
+    private boolean hayDao() {
+        if (bebidaDao == null) {
+
+            return false;
+        }
+        return true;
+    }
 
     public void cboEnableAlcohol() {
         titledAlcohol.setDisable(!"Alcohol".equals(cboTipoBebida.getSelectionModel().getSelectedItem()));

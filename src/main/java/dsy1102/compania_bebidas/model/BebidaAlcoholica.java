@@ -41,9 +41,10 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
 
     public void setPorcentajeAlcohol(double porcentajeAlcohol) {
         if(porcentajeAlcohol < 0){
-            throw new IllegalArgumentException("El valor no puede ser negativo");
-        }
-        else if(porcentajeAlcohol == 0 && !tipo.equalsIgnoreCase("Cerveza")){
+            throw new IllegalArgumentException("El porcentaje de alcohol no puede ser menor que 0%");
+        } else if (porcentajeAlcohol > 100) {
+            throw new IllegalArgumentException("El porcentaje de alcohol no puede ser mayor al 100%");
+        } else if(porcentajeAlcohol == 0 && !tipo.equalsIgnoreCase("Cerveza")){
             throw new IllegalArgumentException("Solo la cerveza puede tener 0.0% alcohol.");
         }
         else{

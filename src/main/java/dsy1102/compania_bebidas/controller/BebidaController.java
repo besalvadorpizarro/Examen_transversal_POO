@@ -90,7 +90,6 @@ public class BebidaController {
         tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
     }
     public void onRegistrar(){
-        lblMensajeBebidas.setText("hola");
         if(seleccionada != null){
             Bebida bebida = crearBebida();
             bebida.setLote(seleccionada.getLote());
@@ -104,9 +103,11 @@ public class BebidaController {
             btnRegistrar.setStyle("");
             return;
         }
-        bebidaDao.registrarBebida(crearBebida());
-        actualizarTabla();
-        vaciarTabla();
+        if(checkearTxtDatos()){
+            bebidaDao.registrarBebida(crearBebida());
+            actualizarTabla();
+            vaciarTabla();
+        }
     }
 
     public void vaciarTabla(){
@@ -124,6 +125,91 @@ public class BebidaController {
         txtLote.setText("");
         txtLote.setPromptText("");
 
+    }
+    public boolean checkearTxtDatos(){
+        if(cboTipoBebida.getSelectionModel().getSelectedItem() == null){
+            mostrarMensaje("El tipo de bebida no puede estar vacio",cboTipoBebida);
+            return false;
+        }
+        if(txtNombreBebida.getText() == null || txtNombreBebida.getText().isBlank()){
+            mostrarMensaje("El nombre de la bebida no puede estar vacio",txtNombreBebida);
+            return false;
+        }
+        try {
+            int n = Integer.parseInt(cantBebidas.getText());
+            if (n <= 0 || n > 24){
+                mostrarMensaje("La cantidad de bebidas no esta dentro del rango (1 - 24)",cantBebidas);
+                return false;
+            }
+        }catch (NumberFormatException e){
+            mostrarMensaje("La cantidad de bebidas debe ser un numero entero",cantBebidas);
+            return false;
+        }
+        try {
+            int n = Integer.parseInt(txtCantML.getText());
+            if (n <= 0 || n > 6500){
+                mostrarMensaje("El militraje de la bebida por unidad no esta dentro del rango (1 - 6500)",txtCantML);
+                return false;
+            }
+        }catch (NumberFormatException e){
+            mostrarMensaje("El militraje de la bebida por unidad debe ser un numero entero",txtCantML);
+            return false;
+        }
+        try {
+            double n = Double.parseDouble(txtCantSodio.getText());
+            if (n < 0){
+                mostrarMensaje("La cantidad de sodio no puede ser menor que 0",txtCantSodio);
+                return false;
+            }
+        }catch (NumberFormatException e){
+            mostrarMensaje("La cantidad de sodio debe ser un numero decimal",txtCantSodio);
+            return false;
+        }
+        try {
+            double n = Double.parseDouble(txtCantCalorias.getText());
+            if (n < 0){
+                mostrarMensaje("La cantidad de calorias no puede ser menor que 0",txtCantCalorias);
+                return false;
+            }
+        }catch (NumberFormatException e){
+            mostrarMensaje("La cantidad de calorias debe ser un numero decimal",txtCantCalorias);
+            return false;
+        }
+        if(cboEstado.getSelectionModel().getSelectedItem() == null){
+            mostrarMensaje("Debes seleccionar un estado para el lote",cboEstado);
+            return false;
+        }
+        if(cboTipoBebida.getSelectionModel().getSelectedItem().equals("Alcohol")){
+            if(cboTipoAlcohol.getSelectionModel().getSelectedItem() == null){
+                mostrarMensaje("Debes seleccionar un tipo de Alcohol para la Bebida Alcoholica",cboTipoAlcohol);
+                return false;
+            }
+            try {
+                double n = Double.parseDouble(txtPorcentajeAlcohol.getText());
+                if (n < 0 || n > 100){
+                    mostrarMensaje("El porcentaje de Alcohol debe ser dentro del rango (0-100)",txtPorcentajeAlcohol);
+                    return false;
+                }
+            }catch (NumberFormatException e){
+                mostrarMensaje("El porcentaje de Alcohol debe ser un numero decimal",txtPorcentajeAlcohol);
+                return false;
+            }
+        }
+        if (cboTipoBebida.getSelectionModel().getSelectedItem().equals("Fantasía")){
+            if(txtSabor.getText() == null || txtSabor.getText().isEmpty()){
+                mostrarMensaje("El sabor no puede estar vacio ",txtSabor);
+                return false;
+            }
+            if(dateVencimiento.getValue() == null){
+                mostrarMensaje("La fecha de vencimiento no puede estar vacia",dateVencimiento);
+                return false;
+            }
+        }
+        return true;
+    }
+    public void mostrarMensaje(String mensaje,Control control){
+        lblMensajeBebidas.setText(mensaje);
+        control.requestFocus();
     }
     public Bebida crearBebida(){
         Bebida bebida;
@@ -259,8 +345,14 @@ public class BebidaController {
         }
         else {
             Bebida bebidaEliminar = tblBebidas.getSelectionModel().getSelectedItem();
-            bebidaDao.eliminarBebida(bebidaEliminar.getLote());
-            actualizarTabla();
+            if(bebidaEliminar != null){
+                bebidaDao.eliminarBebida(bebidaEliminar.getLote());
+                actualizarTabla();
+            }
+            else {
+                lblMensajeBebidas.setText("Debes seleccionar una bebida del listado para poder borrarlo de la base de datos");
+            }
+
         }
     }
 

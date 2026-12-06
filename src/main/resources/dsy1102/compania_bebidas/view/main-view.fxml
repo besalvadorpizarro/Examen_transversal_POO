@@ -125,7 +125,7 @@
                                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                     </GridPane.margin>
                                 </Button>
-                                <Button fx:id="btnEditar" mnemonicParsing="false" prefHeight="25.0" prefWidth="236.0" text="Editar" GridPane.columnIndex="1">
+                                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" prefHeight="25.0" prefWidth="236.0" text="Editar" GridPane.columnIndex="1">
                                     <GridPane.margin>
                                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                     </GridPane.margin>
@@ -153,18 +153,18 @@
                     <children>
                         <TableView fx:id="tblBebidas" prefHeight="440.0" prefWidth="798.0">
                             <columns>
-                                <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo de bebida" />
-                                <TableColumn prefWidth="75.0" text="Nombre">
+                                <TableColumn fx:id="colTipo" prefWidth="98.0" text="Tipo de bebida" />
+                                <TableColumn prefWidth="130.0" text="Nombre">
                                     <cellValueFactory>
                                         <PropertyValueFactory property="nombreBebida" />
                                     </cellValueFactory>
                                 </TableColumn>
-                                <TableColumn prefWidth="75.0" text="Cantidad de bebidas">
+                                <TableColumn prefWidth="131.0" text="Cantidad de bebidas">
                                     <cellValueFactory>
                                         <PropertyValueFactory property="cantBebidas" />
                                     </cellValueFactory>
                                 </TableColumn>
-                                <TableColumn prefWidth="75.0" text="[ml] Por bebida">
+                                <TableColumn prefWidth="101.0" text="[ml] Por bebida">
                                     <cellValueFactory>
                                         <PropertyValueFactory property="mlUnidad" />
                                     </cellValueFactory>
@@ -174,11 +174,16 @@
                                         <PropertyValueFactory property="cantSodio" />
                                     </cellValueFactory>
                                 </TableColumn>
-                                <TableColumn prefWidth="75.0" text="Cantidad de calorías">
+                                <TableColumn prefWidth="129.0" text="Cantidad de calorías">
                                     <cellValueFactory>
                                         <PropertyValueFactory property="cantCalorias" />
                                     </cellValueFactory>
                                 </TableColumn>
+                        <TableColumn prefWidth="98.0" text="Estado">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="estado" />
+                            </cellValueFactory>
+                        </TableColumn>
                             </columns>
                             <VBox.margin>
                                 <Insets bottom="10.0" left="10.0" right="10.0" top="56.0" />

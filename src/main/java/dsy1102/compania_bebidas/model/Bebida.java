@@ -8,17 +8,20 @@ public abstract class Bebida {
     private double cantSodio;
     private double cantCalorias;
 
+    private String estado;
+
     private Distribuidora distribuidora;
 
     protected Bebida() {
     }
 
-    protected Bebida(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias) {
+    protected Bebida(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias, String estado) {
         setNombreBebida(nombreBebida);
         setCantBebidas(cantBebidas);
         setMlUnidad(mlUnidad);
         setCantSodio(cantSodio);
         setCantCalorias(cantCalorias);
+        setEstado(estado);
     }
 
     public int getLote() {
@@ -98,6 +101,14 @@ public abstract class Bebida {
         else{
             this.mlUnidad = mlUnidad;
         }
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
     public Distribuidora getDistribuidora() {

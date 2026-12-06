@@ -13,9 +13,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class BebidaController {
@@ -61,6 +64,8 @@ public class BebidaController {
     private TableView<Bebida> tblBebidas;
     @FXML
     private TableColumn<Bebida,String> colTipo;
+
+    Bebida seleccionada;
     BebidaDao bebidaDao = new BebidaDaoSql();
 
 
@@ -68,7 +73,7 @@ public class BebidaController {
     public void initialize(){
         cboTipoBebida.getItems().addAll("Alcohol", "Fantasía");
         cboTipoAlcohol.getItems().addAll("Vino", "Cerveza", "Destilados");
-        cboEstado.getItems().addAll("");
+        cboEstado.getItems().addAll("En bodega","Listo para reparto","En reparto","Entregado");
         cboEnableAlcohol();
         inicializarTablas();
     }
@@ -79,25 +84,66 @@ public class BebidaController {
     }
     public void onRegistrar(){
         lblMensajeBebidas.setText("hola");
-        Bebida bebida;
-        if(cboTipoBebida.getValue().equals("Alcohol")){
-            bebida = new BebidaAlcoholica(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
-                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),cboTipoAlcohol.getSelectionModel().getSelectedItem(),Double.parseDouble(txtPorcentajeAlcohol.getText()));
+        if(seleccionada != null){
+            bebidaDao.actualizarBebida(crearBebida());
+            btnRegistrar.setText("Registrar");
+            btnRegistrar.setBackground(Background.EMPTY);
+            return;
         }
-        else {
-            bebida = new BebidaFantasia(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
-                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),txtSabor.getText(),dateVencimiento.getValue().toString());
-        }
-        bebidaDao.registrarBebida(bebida);
+        bebidaDao.registrarBebida(crearBebida());
         actualizarTabla();
     }
 
-    public void onEditar(){
+    public Bebida crearBebida(){
+        Bebida bebida;
 
+        if(cboTipoBebida.getValue().equals("Alcohol")){
+            bebida = new BebidaAlcoholica(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
+                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),cboEstado.getSelectionModel().getSelectedItem(), cboTipoAlcohol.getSelectionModel().getSelectedItem(),Double.parseDouble(txtPorcentajeAlcohol.getText()));
+        }
+        else {
+            bebida = new BebidaFantasia(txtNombreBebida.getText(),Integer.parseInt(cantBebidas.getText()),Integer.parseInt(txtCantML.getText()),
+                    Double.parseDouble(txtCantSodio.getText()),Double.parseDouble(txtCantCalorias.getText()),cboEstado.getSelectionModel().getSelectedItem(), txtSabor.getText(),dateVencimiento.getValue().toString());
+        }
+
+        return bebida;
+    }
+
+    public void onEditar(){
+        seleccionada = tblBebidas.getSelectionModel().getSelectedItem();
+        if(seleccionada == null){
+            lblMensajeBebidas.setText("DEBE seleccionar una bebida antes de poder editar");
+            return;
+        }
+        repoblarDatos(seleccionada);
+        btnRegistrar.setText("Actualizar");
+        btnRegistrar.setBackground(Background.fill(Paint.valueOf("#7FB3D5")));
+    }
+
+    private void repoblarDatos(Bebida seleccionada) {
+        txtNombreBebida.setText(seleccionada.getNombreBebida());
+        cboEstado.getSelectionModel().select(seleccionada.getEstado());
+        txtCantCalorias.setText(String.valueOf(seleccionada.getCantCalorias()));
+        txtCantSodio.setText(String.valueOf(seleccionada.getCantSodio()));
+        txtCantML.setText(String.valueOf(seleccionada.getMlUnidad()));
+        cantBebidas.setText(String.valueOf(seleccionada.getCantBebidas()));
+
+        if(seleccionada instanceof BebidaFantasia bebidaFantasia){
+            cboTipoBebida.getSelectionModel().select("Fantasía");
+            txtSabor.setText(bebidaFantasia.getSabor());
+            dateVencimiento.setValue(LocalDate.parse(bebidaFantasia.getFechaVenc()));
+        }
+        if(seleccionada instanceof BebidaAlcoholica bebidaAlcoholica){
+            cboTipoBebida.getSelectionModel().select("Alcohol");
+            txtPorcentajeAlcohol.setText(String.valueOf(bebidaAlcoholica.getPorcentajeAlcohol()));
+            cboTipoAlcohol.getSelectionModel().select(bebidaAlcoholica.getTipo());
+        }
+        btnRegistrar.setText("Actualizar");
+        btnRegistrar.setBackground(Background.fill(Paint.valueOf("#7FB3D5")));
     }
 
     public void onAsignar(){
-        Bebida seleccionada = tblBebidas.getSelectionModel().getSelectedItem();
+        seleccionada = tblBebidas.getSelectionModel().getSelectedItem();
         if(seleccionada == null){
             lblMensajeBebidas.setText("Seleccione una bebida de la tabla antes de poder seleccionar al distribuidor.");
             return;
@@ -154,5 +200,17 @@ public class BebidaController {
     public void cboEnableAlcohol() {
         titledAlcohol.setDisable(!"Alcohol".equals(cboTipoBebida.getSelectionModel().getSelectedItem()));
         titledFantasia.setDisable(!"Fantasía".equals(cboTipoBebida.getSelectionModel().getSelectedItem()));
+        if(cboTipoBebida.getSelectionModel().getSelectedItem() != null){
+            if(cboTipoBebida.getSelectionModel().getSelectedItem().equals("Alcohol")){
+                if(!cboEstado.getItems().contains("Fiscalizando")){
+                    cboEstado.getItems().add("Fiscalizando");
+                }
+            }
+            else {
+                cboEstado.getItems().remove("Fiscalizando");
+            }
+        }
+
+
     }
 }

@@ -15,7 +15,7 @@ public class BebidaDaoSql implements BebidaDao{
     @Override
     public List<Bebida> listarBebidas() {
         String sql_query = "SELECT b.lote,b.nombre_bebida,b.cant_bebidas,b.ml_unidad,b.cant_sodio,b.cant_calorias," +
-                "b.tipo,b.porcentaje_alcohol,b.sabor,b.fecha_vencimiento,b.id_distribuidora," +
+                "b.tipo,b.porcentaje_alcohol,b.sabor,b.fecha_vencimiento,b.id_distribuidora,b.estado," +
                 "d.id_distribuidora, d.run_distribuidora,d.dv_distribuidora, d.razon_social, d.telefono_distribuidora," +
                 "d.correo_distribuidora, d.tiene_patente_alcohol " +
                 "FROM bebida b " +
@@ -33,6 +33,7 @@ public class BebidaDaoSql implements BebidaDao{
                             rs.getInt("ml_unidad"),
                             rs.getDouble("cant_sodio"),
                             rs.getDouble("cant_calorias"),
+                            rs.getString("estado"),
                             rs.getString("sabor"),
                             rs.getString("fecha_vencimiento")
                     );
@@ -44,6 +45,7 @@ public class BebidaDaoSql implements BebidaDao{
                             rs.getInt("ml_unidad"),
                             rs.getDouble("cant_sodio"),
                             rs.getDouble("cant_calorias"),
+                            rs.getString("estado"),
                             rs.getString("tipo"),
                             rs.getDouble("porcentaje_alcohol")
                     );
@@ -60,7 +62,7 @@ public class BebidaDaoSql implements BebidaDao{
                 bebidas.add(bebida);
             }
         }catch (SQLException e){
-            throw new PersistenciaExcepcion("No se pudo listar las bebidas de la base de datos");
+            throw new PersistenciaExcepcion("No se pudo listar las bebidas de la base de datos",e);
         }
 
         return bebidas;
@@ -68,8 +70,8 @@ public class BebidaDaoSql implements BebidaDao{
 
     @Override
     public void registrarBebida(Bebida bebida) {
-        String sql_query = "INSERT INTO bebida(nombre_bebida,cant_bebidas,ml_unidad,cant_sodio,cant_calorias,tipo,porcentaje_alcohol,sabor,fecha_vencimiento) " +
-                "VALUES (?,?,?,?,?,?,?,?,?)";
+        String sql_query = "INSERT INTO bebida(nombre_bebida,cant_bebidas,ml_unidad,cant_sodio,cant_calorias,tipo,porcentaje_alcohol,sabor,fecha_vencimiento,estado) " +
+                "VALUES (?,?,?,?,?,?,?,?,?,?)";
         try (Connection con = ConexionDB.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql_query);
             ps.setString(1,bebida.getNombreBebida());
@@ -90,6 +92,7 @@ public class BebidaDaoSql implements BebidaDao{
                 ps.setNull(8,Types.VARCHAR);
                 ps.setNull(9,Types.VARCHAR);
             }
+            ps.setString(10, bebida.getEstado());
 
             ps.executeUpdate();
         }catch (SQLException e){
@@ -99,7 +102,7 @@ public class BebidaDaoSql implements BebidaDao{
 
     @Override
     public void actualizarBebida(Bebida bebida) {
-        String sql_query = "UPDATE bebida SET nombre_bebida=?,cant_bebidas=?,ml_unidad=?,cant_sodio=?,cant_calorias=?,tipo=?,porcentaje_alcohol=?,sabor=?,fecha_vencimiento=? WHERE lote = ?";
+        String sql_query = "UPDATE bebida SET nombre_bebida=?,cant_bebidas=?,ml_unidad=?,cant_sodio=?,cant_calorias=?,tipo=?,porcentaje_alcohol=?,sabor=?,fecha_vencimiento=?,estado=? WHERE lote = ?";
         try (Connection con = ConexionDB.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql_query);
             ps.setString(1,bebida.getNombreBebida());
@@ -107,7 +110,8 @@ public class BebidaDaoSql implements BebidaDao{
             ps.setInt(3,bebida.getMlUnidad());
             ps.setDouble(4,bebida.getCantSodio());
             ps.setDouble(5,bebida.getCantCalorias());
-            ps.setInt(10,bebida.getLote());
+            ps.setString(10, bebida.getEstado());
+            ps.setInt(11,bebida.getLote());
             if(bebida instanceof BebidaFantasia bebidaFantasia){
                 ps.setNull(6,Types.VARCHAR);
                 ps.setNull(7, Types.DOUBLE);

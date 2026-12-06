@@ -5,14 +5,13 @@ import dsy1102.compania_bebidas.dao.DistribuidoraDaoSql;
 import dsy1102.compania_bebidas.model.Bebida;
 import dsy1102.compania_bebidas.model.BebidaAlcoholica;
 import dsy1102.compania_bebidas.model.BebidaFantasia;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 
 public class DistribuidoraController {
     @FXML
-    private Label lblNombreBebida,lblLoteBebida,lblCantBebida,lblMlUnidadBebida,lblUnico,lblUnicoValor,lblPrecio;
+    private Label lblNombreBebida,lblLoteBebida,lblCantBebida,lblMlUnidadBebida,lblUnico,lblUnicoValor,lblPrecio,lblMensaje;
     @FXML
     private TableView tblDist;
 
@@ -28,11 +27,12 @@ public class DistribuidoraController {
         lblCantBebida.setText(String.valueOf(bebida.getCantBebidas()));
         lblMlUnidadBebida.setText(String.valueOf(bebida.getMlUnidad()));
         if(bebida instanceof BebidaAlcoholica bebidaAlcoholica){
-            setLabelUnico("Porcentaje de Alcohol",String.valueOf(bebidaAlcoholica.getPorcentajeAlcohol()));
+            setLabelUnico("Porcentaje de Alcohol",bebidaAlcoholica.getPorcentajeAlcohol() + "%");
         }
         if(bebida instanceof BebidaFantasia bebidaFantasia){
             setLabelUnico("Sabor",bebidaFantasia.getSabor());
         }
+        lblPrecio.setText("$"+bebida.calcularPrecio());
     }
 
 

@@ -10,8 +10,8 @@ public class BebidaFantasia extends Bebida implements Despachable{
     public BebidaFantasia() {
     }
 
-    public BebidaFantasia(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias, String sabor, String fechaVenc) {
-        super(nombreBebida, cantBebidas, mlUnidad, cantSodio, cantCalorias);
+    public BebidaFantasia(String nombreBebida, int cantBebidas, int mlUnidad, double cantSodio, double cantCalorias,String estado, String sabor, String fechaVenc) {
+        super(nombreBebida, cantBebidas, mlUnidad, cantSodio, cantCalorias,estado);
         setSabor(sabor);
         setFechaVenc(fechaVenc);
     }

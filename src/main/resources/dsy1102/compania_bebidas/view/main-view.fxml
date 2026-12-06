@@ -37,6 +37,7 @@
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             </columnConstraints>
                             <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -49,20 +50,22 @@
                                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                             </VBox.margin>
                             <children>
-                                <ComboBox fx:id="cboTipoBebida" onAction="#cboEnableAlcohol" prefHeight="25.0" prefWidth="241.0" GridPane.columnIndex="1" />
-                                <Label text="Tipo Bebida:" />
-                                <Label text="Cantidad de bebidas:" GridPane.rowIndex="2" />
-                                <Label text="ml " GridPane.rowIndex="3" />
-                                <Label text="Cantidad de sodio:" GridPane.rowIndex="4" />
-                                <TextField fx:id="cantBebidas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                <TextField fx:id="txtCantML" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                <TextField fx:id="txtCantSodio" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                                <TextField fx:id="txtCantCalorias" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                                <Label text="Cantidad de calorias:" GridPane.rowIndex="5" />
-                                <Label text="Nombre:" GridPane.rowIndex="1" />
-                                <TextField fx:id="txtNombreBebida" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                <Label text="Estado:" GridPane.rowIndex="6" />
-                                <ComboBox fx:id="cboEstado" prefHeight="25.0" prefWidth="188.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                <ComboBox fx:id="cboTipoBebida" onAction="#cboEnableAlcohol" prefHeight="25.0" prefWidth="241.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Tipo Bebida:" GridPane.rowIndex="1" />
+                                <Label text="Cantidad de bebidas:" GridPane.rowIndex="3" />
+                                <Label text="ml " GridPane.rowIndex="4" />
+                                <Label text="Cantidad de sodio:" GridPane.rowIndex="5" />
+                                <TextField fx:id="cantBebidas" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtCantML" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtCantSodio" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                <TextField fx:id="txtCantCalorias" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                <Label text="Cantidad de calorias:" GridPane.rowIndex="6" />
+                                <Label text="Nombre:" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNombreBebida" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <Label text="Estado:" GridPane.rowIndex="7" />
+                                <ComboBox fx:id="cboEstado" prefHeight="25.0" prefWidth="188.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <Label text="Lote:" />
+                        <TextField fx:id="txtLote" editable="false" promptText="LOTE" GridPane.columnIndex="1" />
                             </children>
                         </GridPane>
                         <TitledPane fx:id="titledFantasia" collapsible="false" disable="true" prefHeight="129.0" prefWidth="349.0" text="Bebidas de fantasía">
@@ -164,6 +167,11 @@
                     <children>
                         <TableView fx:id="tblBebidas" prefHeight="440.0" prefWidth="798.0">
                             <columns>
+                        <TableColumn fx:id="colLote" prefWidth="75.0" text="Lote" >
+                            <cellValueFactory>
+                                <PropertyValueFactory property="lote"/>
+                            </cellValueFactory>
+                        </TableColumn>
                                 <TableColumn fx:id="colTipo" prefWidth="98.0" text="Tipo de bebida" />
                                 <TableColumn prefWidth="130.0" text="Nombre">
                                     <cellValueFactory>

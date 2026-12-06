@@ -8,7 +8,7 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
     //se agrega variable para revisar patente del distribuidor
     private boolean patente;
 
-    private static final double PRECIO_BASE_UNITARIO = 800.0;
+    private static final double PRECIO_BASE_UNITARIO = 1000.0;
     private static final double DESCUENTO_ALCOHOL = 200.0;
     private static final double IMPUESTO_ALCOHOL = 500.0;
 
@@ -55,10 +55,10 @@ public class BebidaAlcoholica extends Bebida implements Despachable{
     @Override
     public double calcularPrecio() {
         if(porcentajeAlcohol == 0){
-            return PRECIO_BASE_UNITARIO * getCantBebidas();
+            return (PRECIO_BASE_UNITARIO - DESCUENTO_ALCOHOL) * getCantBebidas();
         }
         else{
-            return (PRECIO_BASE_UNITARIO - DESCUENTO_ALCOHOL) * getCantBebidas();
+            return (PRECIO_BASE_UNITARIO + IMPUESTO_ALCOHOL) * getCantBebidas();
         }
     }
 

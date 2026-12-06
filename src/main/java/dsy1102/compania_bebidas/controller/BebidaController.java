@@ -48,6 +48,8 @@ public class BebidaController {
     @FXML
     private TextField txtSabor;
     @FXML
+    private TextField txtLote;
+    @FXML
     private DatePicker dateVencimiento;
     @FXML
     private TitledPane titledAlcohol;
@@ -119,6 +121,8 @@ public class BebidaController {
         dateVencimiento.setValue(null);
         txtPorcentajeAlcohol.setText("");
         cboTipoAlcohol.getSelectionModel().select(null);
+        txtLote.setText("");
+        txtLote.setPromptText("");
 
     }
     public Bebida crearBebida(){
@@ -156,6 +160,7 @@ public class BebidaController {
         txtCantSodio.setText(String.valueOf(seleccionada.getCantSodio()));
         txtCantML.setText(String.valueOf(seleccionada.getMlUnidad()));
         cantBebidas.setText(String.valueOf(seleccionada.getCantBebidas()));
+        txtLote.setPromptText(String.valueOf(seleccionada.getLote()));
 
         if(seleccionada instanceof BebidaFantasia bebidaFantasia){
             cboTipoBebida.getSelectionModel().select("Fantasía");

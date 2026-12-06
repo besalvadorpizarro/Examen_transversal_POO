@@ -111,7 +111,7 @@ public class BebidaController {
             });
             tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
         } catch (Exception e) {
-            System.out.println("error");
+            System.out.println("error: "+e.getMessage());
         }
 
     }

@@ -4,6 +4,7 @@ import dsy1102.compania_bebidas.conexion.ConexionDB;
 import dsy1102.compania_bebidas.model.Bebida;
 import dsy1102.compania_bebidas.model.BebidaAlcoholica;
 import dsy1102.compania_bebidas.model.BebidaFantasia;
+import dsy1102.compania_bebidas.model.Distribuidora;
 
 import java.lang.reflect.Type;
 import java.sql.*;
@@ -13,8 +14,12 @@ import java.util.List;
 public class BebidaDaoSql implements BebidaDao{
     @Override
     public List<Bebida> listarBebidas() {
-        String sql_query = "SELECT lote,nombre_bebida,cant_bebidas,ml_unidad,cant_sodio,cant_calorias," +
-                "tipo,porcentaje_alcohol,sabor,fecha_vencimiento,id_distribuidora FROM bebida";
+        String sql_query = "SELECT b.lote,b.nombre_bebida,b.cant_bebidas,b.ml_unidad,b.cant_sodio,b.cant_calorias," +
+                "b.tipo,b.porcentaje_alcohol,b.sabor,b.fecha_vencimiento,b.id_distribuidora," +
+                "d.id_distribuidora, d.run_distribuidora,d.dv_distribuidora, d.razon_social, d.telefono_distribuidora," +
+                "d.correo_distribuidora, d.tiene_patente_alcohol " +
+                "FROM bebida b " +
+                "LEFT JOIN distribuidora d ON b.id_distribuidora = d.id_distribuidora";
         List<Bebida> bebidas = new ArrayList<>();
         try (Connection con = ConexionDB.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql_query);
@@ -37,14 +42,21 @@ public class BebidaDaoSql implements BebidaDao{
                             rs.getString("nombre_bebida"),
                             rs.getInt("cant_bebidas"),
                             rs.getInt("ml_unidad"),
-                            rs.getInt("cant_sodio"),
-                            rs.getInt("cant_calorias"),
+                            rs.getDouble("cant_sodio"),
+                            rs.getDouble("cant_calorias"),
                             rs.getString("tipo"),
                             rs.getDouble("porcentaje_alcohol")
                     );
 
                 }
                 bebida.setLote(rs.getInt("lote"));
+                if(rs.getObject("id_distribuidora",Integer.class) != null){
+                    Distribuidora distribuidora = new Distribuidora(rs.getInt("id_distribuidora"),rs.getInt("run_distribuidora")+"-"+rs.getString("dv_distribuidora"),
+                            rs.getString("razon_social"),rs.getInt("telefono_distribuidora"),rs.getString("correo_distribuidora"),
+                            rs.getBoolean("tiene_patente_alcohol"));
+                    bebida.setDistribuidora(distribuidora);
+                }
+
                 bebidas.add(bebida);
             }
         }catch (SQLException e){

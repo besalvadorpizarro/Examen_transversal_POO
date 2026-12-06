@@ -8,6 +8,8 @@ public abstract class Bebida {
     private double cantSodio;
     private double cantCalorias;
 
+    private Distribuidora distribuidora;
+
     protected Bebida() {
     }
 
@@ -96,6 +98,14 @@ public abstract class Bebida {
         else{
             this.mlUnidad = mlUnidad;
         }
+    }
+
+    public Distribuidora getDistribuidora() {
+        return distribuidora;
+    }
+
+    public void setDistribuidora(Distribuidora distribuidora) {
+        this.distribuidora = distribuidora;
     }
 
     public abstract double calcularPrecio();

@@ -24,6 +24,9 @@ public class BebidaFantasia extends Bebida implements Despachable{
         if(sabor == null || sabor.isBlank()){
             throw new IllegalArgumentException("El sabor no puede estar en blanco");
         }
+        else{
+            this.sabor = sabor;
+        }
     }
 
     public String getFechaVenc() {

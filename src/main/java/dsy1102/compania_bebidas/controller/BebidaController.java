@@ -55,7 +55,7 @@ public class BebidaController {
     @FXML
     private Button btnEditar;
     @FXML
-    private Button btnCancelar;
+    private Button btnEliminarOrCancelar;
     @FXML
     private Button btnAsignar;
     @FXML
@@ -88,12 +88,29 @@ public class BebidaController {
             bebidaDao.actualizarBebida(crearBebida());
             btnRegistrar.setText("Registrar");
             btnRegistrar.setBackground(Background.EMPTY);
+            seleccionada = null;
+            vaciarTabla();
             return;
         }
         bebidaDao.registrarBebida(crearBebida());
         actualizarTabla();
+        vaciarTabla();
     }
 
+    public void vaciarTabla(){
+        txtNombreBebida.setText("");
+        cboEstado.getSelectionModel().select(null);
+        txtCantCalorias.setText("");
+        txtCantSodio.setText("");
+        txtCantML.setText("");
+        cantBebidas.setText("");
+        cboTipoBebida.getSelectionModel().select(null);
+        txtSabor.setText("");
+        dateVencimiento.setValue(null);
+        txtPorcentajeAlcohol.setText("");
+        cboTipoAlcohol.getSelectionModel().select(null);
+
+    }
     public Bebida crearBebida(){
         Bebida bebida;
 
@@ -117,7 +134,9 @@ public class BebidaController {
         }
         repoblarDatos(seleccionada);
         btnRegistrar.setText("Actualizar");
-        btnRegistrar.setBackground(Background.fill(Paint.valueOf("#7FB3D5")));
+        btnRegistrar.setStyle("-fx-background-color: #7FB3D5;");
+        btnEliminarOrCancelar.setText("Cancelar");
+        btnEliminarOrCancelar.setStyle("-fx-background-color: #D98880;");
     }
 
     private void repoblarDatos(Bebida seleccionada) {
@@ -138,8 +157,6 @@ public class BebidaController {
             txtPorcentajeAlcohol.setText(String.valueOf(bebidaAlcoholica.getPorcentajeAlcohol()));
             cboTipoAlcohol.getSelectionModel().select(bebidaAlcoholica.getTipo());
         }
-        btnRegistrar.setText("Actualizar");
-        btnRegistrar.setBackground(Background.fill(Paint.valueOf("#7FB3D5")));
     }
 
     public void onAsignar(){
@@ -166,6 +183,21 @@ public class BebidaController {
         }
     }
 
+    public void onEliminarOrCancelar(){
+        if (seleccionada != null){
+            btnEliminarOrCancelar.setText("Eliminar");
+            btnEliminarOrCancelar.setStyle("");
+            btnRegistrar.setText("Registrar");
+            btnRegistrar.setStyle("");
+            vaciarTabla();
+            return;
+        }
+        else {
+            Bebida bebidaEliminar = tblBebidas.getSelectionModel().getSelectedItem();
+            bebidaDao.eliminarBebida(bebidaEliminar.getLote());
+            actualizarTabla();
+        }
+    }
 
 
     public void inicializarTablas() {

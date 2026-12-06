@@ -1,5 +1,6 @@
 package dsy1102.compania_bebidas.controller;
 
+import dsy1102.compania_bebidas.App;
 import dsy1102.compania_bebidas.dao.BebidaDao;
 import dsy1102.compania_bebidas.dao.BebidaDaoSql;
 import dsy1102.compania_bebidas.dao.PersistenciaExcepcion;
@@ -9,8 +10,12 @@ import dsy1102.compania_bebidas.model.BebidaFantasia;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Objects;
 
 public class BebidaController {
@@ -92,8 +97,30 @@ public class BebidaController {
     }
 
     public void onAsignar(){
+        Bebida seleccionada = tblBebidas.getSelectionModel().getSelectedItem();
+        if(seleccionada == null){
+            lblMensajeBebidas.setText("Seleccione una bebida de la tabla antes de poder seleccionar al distribuidor.");
+            return;
+        }
 
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/asignar-dist-view.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            DistribuidoraController distController = loader.getController();
+            distController.cargarDatosBebida(seleccionada);
+
+            Stage stage = new Stage();
+            stage.setTitle("Compañia_Bebidas - La Calera / Asignar Distribuidora");
+            stage.setScene(scene);
+            stage.showAndWait();
+            actualizarTabla();
+        }catch (IOException e){
+            lblMensajeBebidas.setText("Error al abrir la ventana: " + e.getMessage());
+        }
     }
+
+
 
     public void inicializarTablas() {
         if (!hayDao()) {

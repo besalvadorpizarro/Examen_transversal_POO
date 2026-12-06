@@ -82,7 +82,7 @@
          <children>
             <HBox prefHeight="27.0" prefWidth="606.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label fx:id="lblMensaje" text="Seleccione una distribuidora para despachar el lote de bebida:">
+                  <Label fx:id="lblMensaje" text="Seleccione una distribuidora para asignar el lote de bebida:">
                      <HBox.margin>
                         <Insets left="15.0" />
                      </HBox.margin>
@@ -91,7 +91,7 @@
             </HBox>
             <HBox alignment="TOP_RIGHT" prefHeight="27.0" prefWidth="199.0">
                <children>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onDespachar" prefHeight="27.0" prefWidth="102.0" text="Despachar" textAlignment="CENTER">
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onDespachar" prefHeight="27.0" prefWidth="102.0" text="Asignar" textAlignment="CENTER">
                      <HBox.margin>
                         <Insets right="20.0" />
                      </HBox.margin>

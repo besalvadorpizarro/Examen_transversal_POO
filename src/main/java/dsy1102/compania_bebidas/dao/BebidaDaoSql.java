@@ -131,11 +131,12 @@ public class BebidaDaoSql implements BebidaDao{
     }
 
     public void actualizarBebida(Bebida bebida,int distribuidora) {
-        String sql_query = "UPDATE bebida SET id_distribuidora=? WHERE lote = ?";
+        String sql_query = "UPDATE bebida SET id_distribuidora=?, estado=? WHERE lote = ?";
         try (Connection con = ConexionDB.getConnection()){
             PreparedStatement ps = con.prepareStatement(sql_query);
             ps.setInt(1,distribuidora);
-            ps.setInt(2,bebida.getLote());
+            ps.setString(2, bebida.getEstado());
+            ps.setInt(3,bebida.getLote());
             ps.executeUpdate();
         }catch (SQLException e){
             throw new PersistenciaExcepcion("No se pudo asignar distribuidora a la bebida en la base de datos",e);

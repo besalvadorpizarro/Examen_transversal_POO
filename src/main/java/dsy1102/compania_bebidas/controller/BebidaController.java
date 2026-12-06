@@ -7,6 +7,7 @@ import dsy1102.compania_bebidas.dao.PersistenciaExcepcion;
 import dsy1102.compania_bebidas.model.Bebida;
 import dsy1102.compania_bebidas.model.BebidaAlcoholica;
 import dsy1102.compania_bebidas.model.BebidaFantasia;
+import javafx.animation.PauseTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -16,10 +17,14 @@ import javafx.scene.control.*;
 import javafx.scene.layout.Background;
 import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 public class BebidaController {
 
@@ -85,11 +90,16 @@ public class BebidaController {
     public void onRegistrar(){
         lblMensajeBebidas.setText("hola");
         if(seleccionada != null){
-            bebidaDao.actualizarBebida(crearBebida());
-            btnRegistrar.setText("Registrar");
-            btnRegistrar.setBackground(Background.EMPTY);
+            Bebida bebida = crearBebida();
+            bebida.setLote(seleccionada.getLote());
+            bebidaDao.actualizarBebida(bebida);
             seleccionada = null;
             vaciarTabla();
+            actualizarTabla();
+            btnEliminarOrCancelar.setText("Eliminar");
+            btnEliminarOrCancelar.setStyle("");
+            btnRegistrar.setText("Registrar");
+            btnRegistrar.setStyle("");
             return;
         }
         bebidaDao.registrarBebida(crearBebida());
@@ -165,6 +175,10 @@ public class BebidaController {
             lblMensajeBebidas.setText("Seleccione una bebida de la tabla antes de poder seleccionar al distribuidor.");
             return;
         }
+        if(!seleccionada.getEstado().equals("En bodega")){
+            lblMensajeBebidas.setText("Seleccione una bebida la cual este EN BODEGA.");
+            return;
+        }
 
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/asignar-dist-view.fxml"));
@@ -176,11 +190,57 @@ public class BebidaController {
             Stage stage = new Stage();
             stage.setTitle("Compañia_Bebidas - La Calera / Asignar Distribuidora");
             stage.setScene(scene);
+            distController.stage = stage;
             stage.showAndWait();
             actualizarTabla();
         }catch (IOException e){
             lblMensajeBebidas.setText("Error al abrir la ventana: " + e.getMessage());
         }
+    }
+
+    public void onDespachar(){
+        List<Bebida> bebidasDespachables = new ArrayList<>();
+        List<Bebida> tempList = new ArrayList<>();
+        tempList.addAll(tblBebidas.getItems());
+        for (Bebida bebida : tempList) {
+            if(bebida.getEstado().equals("Listo para reparto")){
+                bebidasDespachables.add(bebida);
+                bebida.setEstado("En reparto");
+                bebidaDao.actualizarBebida(bebida);
+                terminarEntrega(bebida);
+            }
+        }
+        if(bebidasDespachables.isEmpty()){
+            lblMensajeBebidas.setText("Ninguna bebida pudo ser despachada");
+        } else if (bebidasDespachables.size() == 1) {
+            lblMensajeBebidas.setText("Se despacho 1 bebida");
+        }else {
+            lblMensajeBebidas.setText("Se despacharon "+ bebidasDespachables.size()+" bebidas");
+        }
+        actualizarTabla();
+    }
+
+    public void terminarEntrega(Bebida bebida){
+        Random random = new Random();
+        int tiempoEntrega = random.nextInt(11)+5;
+        if(bebida instanceof BebidaAlcoholica bebidaAlcoholica && bebida.getEstado().equals("En reparto")){
+            bebida.setEstado("Fiscalizando");
+            bebidaDao.actualizarBebida(bebida);
+            actualizarTabla();
+            PauseTransition espera = new PauseTransition(Duration.seconds(tiempoEntrega));
+            espera.setOnFinished(event ->  terminarEntrega(bebida));
+            espera.play();
+            return;
+        } else {
+            bebida.setEstado("Entregado");
+            PauseTransition espera = new PauseTransition(Duration.seconds(tiempoEntrega));
+            espera.setOnFinished(event -> {bebidaDao.actualizarBebida(bebida);
+                                                        actualizarTabla();});
+            espera.play();
+            return;
+        }
+
+
     }
 
     public void onEliminarOrCancelar(){

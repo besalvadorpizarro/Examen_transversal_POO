@@ -91,6 +91,9 @@ public class BebidaController {
     }
     public void onRegistrar(){
         if(seleccionada != null){
+            if(!checkearTxtDatos()){
+                return;
+            }
             Bebida bebida = crearBebida();
             bebida.setLote(seleccionada.getLote());
             bebidaDao.actualizarBebida(bebida);
@@ -341,13 +344,21 @@ public class BebidaController {
             btnRegistrar.setText("Registrar");
             btnRegistrar.setStyle("");
             vaciarTabla();
+            seleccionada = null;
             return;
         }
         else {
             Bebida bebidaEliminar = tblBebidas.getSelectionModel().getSelectedItem();
             if(bebidaEliminar != null){
-                bebidaDao.eliminarBebida(bebidaEliminar.getLote());
-                actualizarTabla();
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
+                        "Desea eliminar el lote " + bebidaEliminar.getLote() + "?", ButtonType.YES,ButtonType.NO);
+                alert.setTitle("Eliminar Lote");
+                alert.setHeaderText(null);
+                ButtonType respuesta = alert.showAndWait().get();
+                if (respuesta == ButtonType.YES){
+                    bebidaDao.eliminarBebida(bebidaEliminar.getLote());
+                    actualizarTabla();
+                }
             }
             else {
                 lblMensajeBebidas.setText("Debes seleccionar una bebida del listado para poder borrarlo de la base de datos");

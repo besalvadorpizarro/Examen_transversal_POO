@@ -1,0 +1,505 @@
+/* =====================================================================
+   Embotelladora La Calera - Tema OSCURO para JavaFX
+   Aplica a: main-view.fxml y asignar-dist-view.fxml
+   Uso: stylesheets="@styles.css" en el VBox raíz de cada FXML
+
+   Nota de layout: los GridPane de tus vistas tienen filas de 30px, por
+   eso todos los controles (campos, combos, botones) tienen una altura
+   fija pequeña (26-28px) para que NO se traslapen entre filas.
+   ===================================================================== */
+
+/* ---------- Paleta ---------- */
+.root {
+    -color-bg:             #0F172A;
+    -color-surface:        #1E293B;
+    -color-surface-alt:    #1A2437;
+    -color-surface-hover:  #273449;
+    -color-border:         #334155;
+    -color-border-strong:  #475569;
+    -color-text:           #E2E8F0;
+    -color-muted:          #94A3B8;
+    -color-placeholder:    #64748B;
+
+    -color-primary:        #6366F1;
+    -color-primary-hover:  #4F46E5;
+    -color-primary-press:  #4338CA;
+    -color-primary-soft:   rgba(99, 102, 241, 0.18);
+    -color-primary-text:   #A5B4FC;
+
+    -color-danger:         #EF4444;
+    -color-danger-hover:   #DC2626;
+    -color-success:        #10B981;
+    -color-success-hover:  #059669;
+    -color-warning:        #D97706;
+    -color-warning-hover:  #B45309;
+    -color-info:           #0EA5E9;
+    -color-info-hover:     #0284C7;
+
+    /* Base oscura: hace que Modena (popups, calendario, diálogos) derive tonos oscuros */
+    -fx-base:                       #1E293B;
+    -fx-background:                 #0F172A;
+    -fx-control-inner-background:   #1E293B;
+    -fx-control-inner-background-alt: #1A2437;
+    -fx-accent:                     #6366F1;
+    -fx-focus-color:                #6366F1;
+    -fx-faint-focus-color:          transparent;
+    -fx-text-base-color:            #E2E8F0;
+    -fx-text-background-color:      #E2E8F0;
+
+    -fx-background-color: -color-bg;
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* (Sin regla global para .label: así se respeta la fuente definida en el FXML,
+    por ejemplo el título "Embotelladora La Calera" en negrita 16) */
+
+/* ---------- Títulos y etiquetas especiales ---------- */
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+}
+
+#lblNombreBebida {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-text;
+}
+
+#lblLoteBebida,
+#lblCantBebida,
+#lblMlUnidadBebida,
+#lblUnicoValor {
+    -fx-font-weight: bold;
+}
+
+#lblPrecio {
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: -color-success;
+}
+
+/* Sin text-fill: respeta el color que asigne el controlador */
+#lblMensaje,
+#lblMensajeBebidas {
+    -fx-font-weight: bold;
+}
+
+.msg-success { -fx-text-fill: -color-success; }
+.msg-error   { -fx-text-fill: -color-danger; }
+
+/* ---------- Tarjetas (opcional: styleClass="card") ---------- */
+.card {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+}
+
+/* ---------- Campos de texto (altura fija 28) ---------- */
+.text-field {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 0 10;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+    -fx-text-fill: -color-text;
+    -fx-prompt-text-fill: -color-placeholder;
+    -fx-highlight-fill: #4F46E5;
+    -fx-highlight-text-fill: white;
+}
+
+.text-field:hover {
+    -fx-border-color: -color-border-strong;
+}
+
+.text-field:focused {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.45), 6, 0, 0, 0);
+}
+
+.text-field:readonly {
+    -fx-background-color: #162033;
+    -fx-text-fill: -color-muted;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ---------- ComboBox y DatePicker (altura fija 28) ---------- */
+.combo-box-base {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+}
+
+.combo-box-base:hover {
+    -fx-border-color: -color-border-strong;
+}
+
+.combo-box-base:focused,
+.combo-box-base:showing {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(99, 102, 241, 0.45), 6, 0, 0, 0);
+}
+
+.combo-box-base:disabled {
+    -fx-opacity: 0.5;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 6 6 0;
+    -fx-padding: 0 10 0 6;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -color-muted;
+}
+
+.combo-box > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text;
+    -fx-padding: 0 10;
+}
+
+/* Editor interno (DatePicker): sin doble borde ni altura propia */
+.combo-box-base > .text-field,
+.combo-box-base > .text-field:hover,
+.combo-box-base > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+    -fx-padding: 0 8;
+    -fx-min-height: 0;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+}
+
+/* Lista desplegable */
+.combo-box-popup > .list-view {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-strong;
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 14, 0, 0, 4);
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: -color-text;
+    -fx-padding: 7 12;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: -color-surface-hover;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+/* Calendario del DatePicker */
+.date-picker-popup {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border-strong;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 14, 0, 0, 4);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -color-primary-soft;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: -color-primary-text;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: -color-text;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -color-surface-hover;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .day-cell:today {
+    -fx-border-color: -color-primary;
+    -fx-border-radius: 6;
+}
+
+.date-picker-popup .day-cell.previous-month,
+.date-picker-popup .day-cell.next-month {
+    -fx-text-fill: -color-placeholder;
+}
+
+/* ---------- TitledPane ---------- */
+.titled-pane {
+    -fx-text-fill: -color-text;
+}
+
+.titled-pane > .title {
+    -fx-background-color: -color-primary-soft;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 10 10 0 0;
+    -fx-padding: 8 14;
+}
+
+.titled-pane > .title > .text {
+    -fx-font-weight: bold;
+    -fx-fill: -color-primary-text;
+}
+
+.titled-pane > *.content {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 0 10 10;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 1 1 1;
+    -fx-border-radius: 0 0 10 10;
+}
+
+.titled-pane:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ---------- Botones (altura fija 26 para caber en filas de 30 + márgenes) ---------- */
+.button {
+    -fx-background-color: -color-primary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 0 16;
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 6, 0, 0, 2);
+}
+
+.button:hover   { -fx-background-color: -color-primary-hover; }
+.button:pressed { -fx-background-color: -color-primary-press; -fx-translate-y: 1; }
+.button:focused { -fx-background-insets: 0; }
+
+#btnEditar                        { -fx-background-color: -color-warning; }
+#btnEditar:hover,
+#btnEditar:pressed                { -fx-background-color: -color-warning-hover; }
+
+#btnEliminarOrCancelar            { -fx-background-color: -color-danger; }
+#btnEliminarOrCancelar:hover,
+#btnEliminarOrCancelar:pressed    { -fx-background-color: -color-danger-hover; }
+
+#btnAsignar                       { -fx-background-color: -color-info; }
+#btnAsignar:hover,
+#btnAsignar:pressed               { -fx-background-color: -color-info-hover; }
+
+#btnDespachar                     { -fx-background-color: -color-success; }
+#btnDespachar:hover,
+#btnDespachar:pressed             { -fx-background-color: -color-success-hover; }
+
+/* Deshabilitado: gris claro y legible (en lugar de "desvanecerse") */
+.button:disabled,
+#btnEditar:disabled,
+#btnEliminarOrCancelar:disabled,
+#btnAsignar:disabled,
+#btnDespachar:disabled {
+    -fx-background-color: -color-border;
+    -fx-text-fill: -color-placeholder;
+    -fx-opacity: 1;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+/* ---------- TableView ---------- */
+.table-view {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 10;
+    -fx-padding: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+
+    -fx-control-inner-background:     #1E293B;
+    -fx-control-inner-background-alt: #1A2437;
+    -fx-selection-bar:                #312E81;
+    -fx-selection-bar-non-focused:    #2A2A5E;
+    -fx-selection-bar-text:           #E0E7FF;
+    -fx-table-cell-border-color:      transparent;
+    -fx-table-header-border-color:    transparent;
+}
+
+.table-view:focused {
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #162033;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40;
+    -fx-padding: 0;
+    -fx-border-color: transparent transparent -color-border transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-muted;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10;
+}
+
+.table-view .column-resize-line {
+    -fx-background-color: -color-border-strong;
+}
+
+.table-row-cell {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-cell-size: 38;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -color-surface-alt;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: -color-surface-hover;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:selected:odd,
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #312E81;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #E0E7FF;
+}
+
+.table-cell {
+    -fx-text-fill: -color-text;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10;
+    -fx-border-color: transparent;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -color-muted;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Scrollbars finos ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar > .track,
+.scroll-bar > .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: -color-border-strong;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: -color-placeholder;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Tooltips y diálogos (Alert) ---------- */
+.tooltip {
+    -fx-background-color: #020617;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 6 10;
+}
+
+.dialog-pane {
+    -fx-background-color: -color-surface;
+    -fx-font-family: "Segoe UI", "Inter", Arial, sans-serif;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -color-primary-soft;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-text;
+}
+
+.dialog-pane > .content.label {
+    -fx-padding: 12 16;
+    -fx-text-fill: -color-text;
+}
+
+.dialog-pane > .button-bar > .container > .button {
+    -fx-min-width: 80;
+}

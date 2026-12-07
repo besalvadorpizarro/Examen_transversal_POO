@@ -90,10 +90,15 @@ public class BebidaController {
         tblBebidas.getItems().setAll(bebidaDao.listarBebidas());
     }
     public void onRegistrar(){
+
         if(seleccionada != null){
+
             if(!checkearTxtDatos()){
                 return;
             }
+
+            btnEditar.setDisable(false);
+            btnAsignar.setDisable(false);
             Bebida bebida = crearBebida();
             bebida.setLote(seleccionada.getLote());
             bebidaDao.actualizarBebida(bebida);
@@ -107,6 +112,12 @@ public class BebidaController {
             return;
         }
         if(checkearTxtDatos()){
+            if(!cboEstado.getSelectionModel().getSelectedItem().equalsIgnoreCase("En bodega")){
+                mostrarMensaje("El estado inicial del lote debe ser 'En bodega'.",cboEstado);
+                return;
+            }
+            btnEditar.setDisable(false);
+            btnAsignar.setDisable(false);
             bebidaDao.registrarBebida(crearBebida());
             actualizarTabla();
             vaciarTabla();
@@ -235,6 +246,8 @@ public class BebidaController {
             lblMensajeBebidas.setText("DEBE seleccionar una bebida antes de poder editar");
             return;
         }
+        btnEditar.setDisable(true);
+        btnAsignar.setDisable(true);
         repoblarDatos(seleccionada);
         btnRegistrar.setText("Actualizar");
         btnRegistrar.setStyle("-fx-background-color: #7FB3D5;");
@@ -261,6 +274,7 @@ public class BebidaController {
             txtPorcentajeAlcohol.setText(String.valueOf(bebidaAlcoholica.getPorcentajeAlcohol()));
             cboTipoAlcohol.getSelectionModel().select(bebidaAlcoholica.getTipo());
         }
+
     }
 
     public void onAsignar(){
@@ -338,6 +352,8 @@ public class BebidaController {
     }
 
     public void onEliminarOrCancelar(){
+        btnEditar.setDisable(false);
+        btnAsignar.setDisable(false);
         if (seleccionada != null){
             btnEliminarOrCancelar.setText("Eliminar");
             btnEliminarOrCancelar.setStyle("");

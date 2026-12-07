@@ -76,9 +76,22 @@ public class DistribuidoraController {
     public void onDespachar(){
         Distribuidora distribuidora = tblDist.getSelectionModel().getSelectedItem();
         if(distribuidora != null){
-            bebidaActual.setEstado("Listo para reparto");
-            bebidaDao.actualizarBebida(bebidaActual,distribuidora.getIdDistribuidora());
-            stage.close();
+            if (bebidaActual instanceof BebidaAlcoholica bebida){
+                if (distribuidora.isTienePatenteAlcohol()){
+                    bebidaActual.setEstado("Listo para reparto");
+                    bebidaDao.actualizarBebida(bebidaActual,distribuidora.getIdDistribuidora());
+                    stage.close();
+                }
+                else{
+                    lblMensaje.setText("La distribuidora DEBE tener patente para expendido de alcohol.");
+                }
+            }
+            else{
+                bebidaActual.setEstado("Listo para reparto");
+                bebidaDao.actualizarBebida(bebidaActual,distribuidora.getIdDistribuidora());
+                stage.close();
+            }
+
         }else {
             lblMensaje.setText("DEBE seleccionar una distribuidora antes de poder despachar la bebida hacia la distribuidora.");
         }

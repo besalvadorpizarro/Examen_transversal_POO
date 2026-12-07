@@ -23,6 +23,10 @@ SET time_zone = "+00:00";
 CREATE DATABASE IF NOT EXISTS `embotelladora_calera` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `embotelladora_calera`;
 
+DROP TABLE IF EXISTS `bebida`;
+DROP TABLE IF EXISTS `distribuidora`;
+
+
 -- --------------------------------------------------------
 
 --
